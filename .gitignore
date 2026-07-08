@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.pypirc
+build/
+dist/
+*.egg-info/
+*.triver
+*.pt
+*.pth
+*.joblib
+.DS_Store
+_fix_notebooks.py 
+push_to_github.bat 

@@ -1,0 +1,8 @@
+include README.md
+include LICENSE
+recursive-include torchriver *.py
+recursive-include docs *.md
+recursive-include examples *.py *.md
+recursive-include notebooks *.ipynb
+recursive-include data *.csv
+recursive-include tests *.py

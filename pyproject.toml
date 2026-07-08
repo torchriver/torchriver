@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torchriver"
+version = "0.1.1"
+description = "River low-flow and drought forecasting"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{name = "TorchRiver Contributors"}]
+keywords = ["rivers", "drought", "low-flow", "pytorch", "gradio", "time-series", "hydrology"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Hydrology",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "torch>=2.0",
+    "scikit-learn>=1.2",
+    "joblib>=1.2",
+    "matplotlib>=3.7",
+    "gradio>=4.0",
+    "opendatasets>=0.1.22",
+    "kaggle>=1.6",
+    "openpyxl>=3.1",
+    "pyarrow>=12",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "nbformat>=5", "build>=1", "twine>=5"]
+ui = ["gradio>=4.0", "gradio_client>=1.0"]
+kaggle = ["opendatasets>=0.1.22", "kaggle>=1.6"]
+all = ["torchriver[dev,kaggle,ui]"]
+
+[project.scripts]
+torchriver-smoke = "torchriver.cli:smoke"
+torchriver-synthetic-demo = "torchriver.cli:synthetic_demo"
+
+[tool.setuptools.packages.find]
+include = ["torchriver*"]
+
+[project.urls]
+Homepage = "https://github.com/torchriver/torchriver"
+Documentation = "https://github.com/torchriver/torchriver/tree/main/docs"
+Notebooks = "https://github.com/torchriver/torchriver/tree/main/notebooks"
+Examples = "https://github.com/torchriver/torchriver/tree/main/examples"
+Issues = "https://github.com/torchriver/torchriver/issues"
